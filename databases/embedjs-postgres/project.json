@@ -1,0 +1,19 @@
+{
+    "name": "embedjs-postgres",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "databases/embedjs-postgres/src",
+    "projectType": "library",
+    "tags": [],
+    "targets": {
+        "build": {
+            "executor": "@nx/js:tsc",
+            "outputs": ["{options.outputPath}"],
+            "options": {
+                "outputPath": "dist/embedjs-postgres",
+                "main": "databases/embedjs-postgres/src/index.ts",
+                "tsConfig": "databases/embedjs-postgres/tsconfig.json",
+                "assets": ["databases/embedjs-postgres/*.md"]
+            }
+        }
+    }
+}

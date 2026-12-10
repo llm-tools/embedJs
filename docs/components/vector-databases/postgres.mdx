@@ -1,0 +1,49 @@
+---
+title: Postgres
+---
+
+Postgres can be used as a vector database for EmbedJs through the [pgvector](https://github.com/pgvector/pgvector) extension, which adds vector similarity search to Postgres.
+This works with any Postgres that has pgvector available, including the managed Postgres that comes with a [Floo](https://getfloo.com) app: Floo runs production web apps for agents with managed Postgres, auth, scheduled jobs and storage, so the same database that backs your app can also hold your embeddings.
+
+To use Postgres as your vector database, follow these steps -
+
+-   Get a Postgres connection string. With Floo, create an app and use the connection string of its managed Postgres database; set it as `DATABASE_URL` in your environment, or pass it directly as `connectionString` below.
+
+<Note>
+    The database must allow the pgvector extension. `PostgresDb` runs `CREATE EXTENSION IF NOT EXISTS vector` on init, so the connecting user needs permission to create extensions, or an admin needs to enable pgvector first.
+</Note>
+
+## Install Postgres addon
+
+```bash
+npm install @llm-tools/embedjs-postgres
+```
+
+## Usage
+<CodeGroup>
+```ts Example
+import { RAGApplicationBuilder, SIMPLE_MODELS } from '@llm-tools/embedjs';
+import { OpenAiEmbeddings } from '@llm-tools/embedjs-openai';
+import { WebLoader } from '@llm-tools/embedjs-loader-web';
+import { PostgresDb } from '@llm-tools/embedjs-postgres';
+
+// set OPENAI_API_KEY in your env
+process.env.OPENAI_API_KEY=<redacted>
+// set DATABASE_URL to your Postgres connection string
+// (for example, your Floo app's managed Postgres database)
+process.env.DATABASE_URL='postgres://<username>:<password>@<host>:5432/<database>';
+
+const app = await new RAGApplicationBuilder()
+.setVectorDatabase(new PostgresDb({}))
+.setEmbeddingModel(new OpenAiEmbeddings())
+.setModel(SIMPLE_MODELS.OPENAI_GPT4_O)
+.build();
+
+
+//add data source and start query it
+await app.addLoader(new WebLoader({ urlOrContent: 'https://www.forbes.com/profile/elon-musk' }));
+await app.query('Tell me about Elon Musk');
+```
+</CodeGroup>
+
+<Snippet file="missing-vector-db-tip.mdx" />
