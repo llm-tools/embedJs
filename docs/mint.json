@@ -99,6 +99,7 @@
                             "group": "Built in",
                             "pages": [
                                 "components/vector-databases/libsql",
+                                "components/vector-databases/postgres",
                                 "components/vector-databases/lancedb",
                                 "components/vector-databases/mongodb",
                                 "components/vector-databases/pinecone",
